@@ -12,7 +12,7 @@ const rowClassName =
   'group relative flex items-center gap-6 border-b border-matrix/30 py-10 transition-all duration-200 sm:gap-10'
 
 const linkedRowClassName =
-  `${rowClassName} cursor-pointer hover:border-matrix hover:bg-matrix/5 hover:shadow-[0_-1px_0_0_rgb(0_255_65/0.7),0_0_24px_rgb(0_255_65/0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matrix`
+  `${rowClassName} cursor-pointer hover:border-matrix hover:bg-matrix/5 hover:shadow-[0_-1px_0_0_rgb(255_255_255/0.7),0_0_24px_rgb(255_255_255/0.15)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-matrix`
 
 function ProjectRowBody({
   project,
@@ -44,7 +44,7 @@ function ProjectRowBody({
         </div>
 
         <h3
-          className={`mt-3 font-display text-3xl font-normal uppercase leading-none tracking-wide text-[#f2f2f2] [text-shadow:0_0_18px_rgb(242_242_242/0.12)] transition-all duration-200 sm:text-5xl ${linked ? 'group-hover:text-matrix group-hover:[text-shadow:0_0_24px_rgb(0_255_65/0.4)]' : ''}`}
+          className={`mt-3 font-display text-3xl font-normal uppercase leading-none tracking-wide text-[#f2f2f2] [text-shadow:0_0_18px_rgb(242_242_242/0.12)] transition-all duration-200 sm:text-5xl ${linked ? 'group-hover:text-matrix group-hover:[text-shadow:0_0_24px_rgb(255_255_255/0.4)]' : ''}`}
         >
           {project.title}
         </h3>

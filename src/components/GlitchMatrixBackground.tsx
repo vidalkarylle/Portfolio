@@ -97,7 +97,7 @@ function useGlitchMatrix(
     const drawNoise = () => {
       const count = Math.min(2200, Math.floor((w * h) / 800))
       for (let i = 0; i < count; i++) {
-        ctx.fillStyle = `rgba(0,255,65,${(CONFIG.noiseOpacity * Math.random()).toFixed(3)})`
+        ctx.fillStyle = `rgba(255,255,255,${(CONFIG.noiseOpacity * Math.random()).toFixed(3)})`
         ctx.fillRect(Math.random() * w, Math.random() * h, 1, 1)
       }
     }
@@ -110,9 +110,9 @@ function useGlitchMatrix(
         const sh = rand(8, burst ? 44 : 28)
         const shift = rand(CONFIG.shiftMin, CONFIG.shiftMax) * (Math.random() > 0.5 ? 1 : -1) * (burst ? 1.8 : 1)
         ctx.drawImage(canvas, 0, sy * dpr, canvas.width, sh * dpr, shift, sy, w, sh)
-        ctx.fillStyle = 'rgba(255,60,60,0.07)'
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'
         ctx.fillRect(shift - CONFIG.rgbSplit, sy, 2, sh)
-        ctx.fillStyle = 'rgba(60,255,255,0.07)'
+        ctx.fillStyle = 'rgba(115,115,115,0.16)'
         ctx.fillRect(shift + CONFIG.rgbSplit, sy, 2, sh)
       }
       const drops = Math.floor(rand(CONFIG.dropoutCountMin, CONFIG.dropoutCountMax)) + (burst ? 2 : 0)
@@ -133,7 +133,7 @@ function useGlitchMatrix(
         const y = col.y * fontSize
         const ch = CHARS[Math.floor(Math.random() * CHARS.length)]
         const near = !isTouch && Math.abs(x - cursor.x) < CONFIG.cursorRadius
-        ctx.fillStyle = near ? '#eaffea' : '#b8ffc8'
+        ctx.fillStyle = near ? '#ffffff' : '#d4d4d4'
         ctx.globalAlpha = near ? CONFIG.rainOpacity + 0.25 : CONFIG.rainOpacity
         ctx.fillText(ch, x, y)
         ctx.globalAlpha = 1
@@ -223,7 +223,7 @@ function drawStatic(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) {
   ctx.font = `${CONFIG.fontSize}px "Courier New", monospace`
   const n = Math.max(8, Math.ceil(w / CONFIG.fontSize))
   for (let i = 0; i < n; i++) {
-    ctx.fillStyle = 'rgba(0,255,65,0.12)'
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'
     ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * CONFIG.fontSize, Math.random() * h)
   }
 }
@@ -238,7 +238,7 @@ export default function GlitchMatrixBackground({ burst }: GlitchMatrixBackground
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 bg-bg [background-image:linear-gradient(rgb(0_255_65/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(0_255_65/0.05)_1px,transparent_1px)] [background-size:50px_50px]" />
+      <div className="absolute inset-0 bg-bg [background-image:linear-gradient(rgb(255_255_255/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:50px_50px]" />
       <svg className="absolute h-0 w-0" aria-hidden="true">
         <defs>
           <filter id="matrix-warp">

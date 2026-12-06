@@ -11,13 +11,14 @@ export default function Projects() {
 
         <div className="mt-[70px]">
           <PageHeader
+            centered
             label="> PROJECT DATABASE"
             title="PROJECTS"
             description="A collection of digital experiences, interfaces, and experiments built through code, design, and curiosity."
           />
         </div>
 
-        <div className="mt-10 border-t border-matrix/50">
+        <div className="mx-auto mt-10 max-w-[960px] border-t border-matrix/50">
           {projects.map((project, i) => (
             <ProjectRow key={project.id} project={project} index={i} />
           ))}

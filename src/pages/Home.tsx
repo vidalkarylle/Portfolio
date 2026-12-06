@@ -51,7 +51,7 @@ export default function Home() {
 
           <motion.h1
             variants={item}
-            className="max-w-[620px] font-display text-[clamp(60px,10vw,140px)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-[#f2f2f2] [text-shadow:0_0_30px_rgb(0_255_65/0.15)]"
+            className="max-w-[620px] font-display text-[clamp(60px,10vw,140px)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-[#f2f2f2] [text-shadow:0_0_30px_rgb(255_255_255/0.15)]"
           >
             {typed}
             <span

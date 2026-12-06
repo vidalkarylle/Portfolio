@@ -4,11 +4,12 @@ interface PageHeaderProps {
   label: string
   title: string
   description: string
+  centered?: boolean
 }
 
-export default function PageHeader({ label, title, description }: PageHeaderProps) {
+export default function PageHeader({ label, title, description, centered = false }: PageHeaderProps) {
   return (
-    <div>
+    <div className={centered ? 'text-center' : undefined}>
       <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-matrix">
         {label}
       </p>
@@ -20,7 +21,7 @@ export default function PageHeader({ label, title, description }: PageHeaderProp
       >
         {title}
       </motion.h1>
-      <p className="mt-4 max-w-[400px] font-mono text-sm leading-relaxed text-matrix/80">
+      <p className={`mt-4 max-w-[400px] font-mono text-sm leading-relaxed text-matrix/80 ${centered ? 'mx-auto' : ''}`}>
         {description}
       </p>
     </div>
